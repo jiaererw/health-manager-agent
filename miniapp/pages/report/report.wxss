@@ -1,0 +1,219 @@
+.report-page {
+  min-height: 100vh;
+  background: var(--bg-deep);
+  padding: 44rpx 32rpx 60rpx;
+}
+
+.report-header {
+  margin-bottom: 44rpx;
+}
+
+.report-brand {
+  display: block;
+  font-size: var(--font-xxl);
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: 6rpx;
+}
+
+.report-desc {
+  display: block;
+  font-size: var(--font-xs);
+  font-weight: 300;
+  color: var(--text-tertiary);
+  letter-spacing: 3rpx;
+  margin-top: 8rpx;
+}
+
+/* Rating */
+.rating-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 52rpx 0 36rpx;
+}
+
+.rating-circle {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24rpx;
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+}
+
+.rc-health { border: 2rpx solid var(--status-health); }
+.rc-normal { border: 2rpx solid var(--status-normal); }
+.rc-risk   { border: 2rpx solid var(--status-risk); }
+.rc-danger { border: 2rpx solid var(--status-danger); }
+
+.rating-text {
+  font-size: 48rpx;
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: 10rpx;
+}
+
+.rating-date {
+  font-size: var(--font-xs);
+  font-weight: 300;
+  color: var(--text-tertiary);
+  letter-spacing: 3rpx;
+}
+
+/* Indicators */
+.indicators-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 28rpx 32rpx;
+  margin-bottom: 28rpx;
+  box-shadow: var(--shadow);
+}
+
+.ind-head {
+  font-size: var(--font-xs);
+  font-weight: 400;
+  color: var(--text-tertiary);
+  letter-spacing: 5rpx;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+.ind-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid var(--border-subtle);
+}
+
+.ind-row:last-child { border-bottom: none; }
+
+.ind-name {
+  font-size: var(--font-sm);
+  font-weight: 300;
+  color: var(--text-secondary);
+}
+
+.ind-right {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+}
+
+.ind-val {
+  font-size: var(--font-sm);
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.ind-tag {
+  font-size: var(--font-xs);
+  font-weight: 400;
+  padding: 6rpx 18rpx;
+  border-radius: var(--radius-full);
+  letter-spacing: 2rpx;
+}
+
+.ind-tag.tag-health { background: rgba(90,136,90,0.10); color: var(--status-health); }
+.ind-tag.tag-normal { background: rgba(90,118,136,0.10); color: var(--status-normal); }
+.ind-tag.tag-risk   { background: rgba(173,142,80,0.10);  color: var(--status-risk); }
+.ind-tag.tag-danger { background: rgba(173,100,94,0.10);  color: var(--status-danger); }
+
+/* Text cards */
+.text-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 28rpx 32rpx;
+  margin-bottom: 28rpx;
+  box-shadow: var(--shadow);
+}
+
+.tc-title {
+  display: block;
+  font-size: var(--font-xs);
+  font-weight: 400;
+  color: var(--text-tertiary);
+  letter-spacing: 5rpx;
+  margin-bottom: 16rpx;
+}
+
+.tc-body {
+  font-size: var(--font-sm);
+  font-weight: 300;
+  color: var(--text-secondary);
+  line-height: 1.8;
+}
+
+/* Regenerate */
+.regenerate {
+  display: flex;
+  justify-content: center;
+  padding: 16rpx 0;
+}
+
+.regen-btn {
+  background: transparent;
+  border: 1rpx solid var(--border-active);
+  color: var(--text-secondary);
+  font-size: var(--font-xs);
+  font-weight: 400;
+  letter-spacing: 3rpx;
+  padding: 14rpx 52rpx;
+  border-radius: var(--radius);
+  transition: background var(--transition);
+}
+.regen-btn:active { background: var(--bg-surface); }
+
+/* Empty */
+.empty-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 84rpx 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: var(--shadow);
+}
+
+.empty-symbol {
+  font-size: 64rpx;
+  color: var(--text-disabled);
+  margin-bottom: 16rpx;
+}
+
+.empty-msg {
+  font-size: var(--font-sm);
+  font-weight: 300;
+  color: var(--text-tertiary);
+  margin-bottom: 24rpx;
+}
+
+.empty-gen {
+  background: transparent;
+  border: 1rpx solid var(--border-active);
+  color: var(--text-secondary);
+  font-size: var(--font-xs);
+  font-weight: 400;
+  letter-spacing: 3rpx;
+  padding: 14rpx 44rpx;
+  border-radius: var(--radius);
+  transition: background var(--transition);
+}
+.empty-gen:active { background: var(--bg-surface); }
+
+.loading-mask {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  inset: 0;
+  background: rgba(242,237,230,0.85);
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+  font-weight: 300;
+  z-index: 999;
+}

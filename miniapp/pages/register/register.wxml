@@ -1,0 +1,39 @@
+<view class="reg-page">
+  <view class="reg-container">
+    <view class="reg-header">
+      <text class="reg-brand">HEALTH<text class="reg-dot">.</text></text>
+      <text class="reg-subtitle">创建账户，开启健康管理之旅</text>
+    </view>
+
+    <view class="reg-form">
+      <view class="input-group">
+        <text class="input-label">用户名</text>
+        <input class="input-field" placeholder="请输入用户名" value="{{username}}" bindinput="onFieldChange" data-field="username"/>
+      </view>
+      <view class="input-group">
+        <text class="input-label">手机号</text>
+        <input class="input-field" type="number" placeholder="请输入手机号" value="{{phone}}" bindinput="onFieldChange" data-field="phone" maxlength="11"/>
+      </view>
+      <view class="input-group">
+        <text class="input-label">密码</text>
+        <input class="input-field" type="password" placeholder="请输入密码(至少6位)" value="{{password}}" bindinput="onFieldChange" data-field="password"/>
+      </view>
+      <view class="form-row">
+        <view class="input-group form-half">
+          <text class="input-label">年龄</text>
+          <input class="input-field" type="number" placeholder="年龄" value="{{age}}" bindinput="onFieldChange" data-field="age"/>
+        </view>
+        <view class="input-group form-half">
+          <text class="input-label">性别</text>
+          <picker mode="selector" range="{{genders}}" value="{{genderIdx}}" bindchange="onGenderChange">
+            <view class="input-field picker-field">{{genders[genderIdx]}}</view>
+          </picker>
+        </view>
+      </view>
+
+      <button class="reg-btn" bindtap="handleRegister" loading="{{loading}}" disabled="{{loading}}">
+        {{loading ? '注册中...' : '注  册'}}
+      </button>
+    </view>
+  </view>
+</view>

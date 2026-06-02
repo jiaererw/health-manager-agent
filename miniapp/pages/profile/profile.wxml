@@ -1,0 +1,188 @@
+<view class="prof-page">
+  <!-- ═══════════════════════════
+       Hero — Maison Privée card
+       ═══════════════════════════ -->
+  <view class="hero-card">
+    <!-- Left: sculptural avatar -->
+    <view class="hero-avatar" bindtap="onAvatarTap">
+      <view class="hero-av-outer-ring"></view>
+      <view class="hero-av-ring {{isGuest ? 'av-guest' : ''}} {{user.avatar ? 'has-avatar' : ''}}">
+        <image class="hero-av-img" src="{{appBaseUrl}}{{user.avatar}}?v={{avatarVersion}}" mode="aspectFill" wx:if="{{!isGuest && user.avatar}}"></image>
+        <text class="hero-av-text" wx:else>{{isGuest ? '?' : initial}}</text>
+      </view>
+    </view>
+
+    <!-- Right: nameplate detail -->
+    <view class="hero-detail">
+      <view class="hero-rule"></view>
+      <text class="hero-name">{{isGuest ? '未登录' : (user.username || '未登录')}}</text>
+      <text class="hero-sub">MEMBRE</text>
+      <view class="hero-meta-row">
+        <view class="hero-meta-dot"></view>
+        <text class="hero-meta">{{isGuest ? '游客模式' : (user.phone || '绑定手机号')}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ═══════════════════════════
+       Health Glance — refined stats
+       ═══════════════════════════ -->
+  <view class="glance-card">
+    <view class="glance-item">
+      <text class="glance-val">{{isGuest ? '—' : (user.age || '—')}}</text>
+      <text class="glance-lbl">ÂGE · 年龄</text>
+    </view>
+    <view class="glance-rule"></view>
+    <view class="glance-item">
+      <text class="glance-val">{{isGuest ? '—' : (user.gender || '—')}}</text>
+      <text class="glance-lbl">GENRE · 性别</text>
+    </view>
+    <view class="glance-rule"></view>
+    <view class="glance-item glance-cta" bindtap="{{isGuest ? 'guestToast' : 'goReport'}}">
+      <text class="glance-val glance-accent">{{isGuest ? '登录' : '查看'}}</text>
+      <text class="glance-lbl">RAPPORT · 报告</text>
+    </view>
+  </view>
+
+  <!-- ═══════════════════════════
+       Menu — individual atelier cards
+       ═══════════════════════════ -->
+  <view class="menu-section">
+    <view class="menu-section-label">BIEN-ÊTRE · 健康管理</view>
+
+    <view class="menu-card" bindtap="{{isGuest ? 'guestToast' : 'goReport'}}">
+      <view class="mc-accent mc-accent-alt"></view>
+      <view class="mc-icon-wrap mc-iw-alt">
+        <text class="mc-icon">□</text>
+      </view>
+      <view class="mc-body">
+        <text class="mc-name">健康报告</text>
+        <text class="mc-desc">综合评估 · 建议指导</text>
+      </view>
+      <text class="mc-arr">↗</text>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-section-label">ATELIER · 工具与服务</view>
+
+    <view class="menu-card" bindtap="{{isGuest ? 'guestToast' : 'goReminder'}}">
+      <view class="mc-accent mc-accent-cool"></view>
+      <view class="mc-icon-wrap mc-iw-cool">
+        <text class="mc-icon">◷</text>
+      </view>
+      <view class="mc-body">
+        <text class="mc-name">健康提醒</text>
+        <text class="mc-desc">喝水 · 运动 · 体检</text>
+      </view>
+      <text class="mc-arr">↗</text>
+    </view>
+
+    <view class="menu-card" bindtap="{{isGuest ? 'guestToast' : 'showEditModal'}}">
+      <view class="mc-accent mc-accent-warm"></view>
+      <view class="mc-icon-wrap mc-iw-warm">
+        <text class="mc-icon">✎</text>
+      </view>
+      <view class="mc-body">
+        <text class="mc-name">修改资料</text>
+        <text class="mc-desc">更新个人信息</text>
+      </view>
+      <text class="mc-arr">↗</text>
+    </view>
+  </view>
+
+  <!-- Guest CTA buttons -->
+  <view class="guest-cta" wx:if="{{isGuest}}">
+    <button class="gcta-login" bindtap="goLogin">登 录</button>
+    <button class="gcta-register" bindtap="goRegister">注 册</button>
+  </view>
+
+  <!-- Logout (logged-in only) -->
+  <view class="logout-zone" wx:if="{{!isGuest}}">
+    <button class="logout-btn" bindtap="handleLogout">退出登录</button>
+  </view>
+
+  <!-- Album permission modal -->
+  <view class="album-perm-overlay" wx:if="{{showAlbumPermission}}" catchtouchmove="noop">
+    <view class="album-perm-panel">
+      <view class="album-perm-hd">
+        <text class="album-perm-hd-label">PRIVACY & MEDIA</text>
+        <text class="album-perm-hd-title">相册访问授权</text>
+        <view class="album-perm-hd-rule"></view>
+      </view>
+
+      <scroll-view class="album-perm-body" scroll-y>
+        <view class="album-perm-section">
+          <text class="album-perm-sec-title">《相册及媒体访问说明》</text>
+          <text class="album-perm-p">为了提供自定义头像功能，我们需要访问您的设备相册或相机，以选择或拍摄图片作为个人头像。</text>
+          <text class="album-perm-p">我们深知您对个人隐私的重视，仅在您明确授权的情况下才会请求相册及相机权限。</text>
+        </view>
+        <view class="album-perm-section">
+          <text class="album-perm-sec-title">权限用途</text>
+          <text class="album-perm-p">1. 读取相册中的图片，用于设置个人头像。</text>
+          <text class="album-perm-p">2. 使用相机拍摄新照片作为头像。</text>
+          <text class="album-perm-p">3. 所选图片将被上传至服务器存储，仅用于头像展示。</text>
+          <text class="album-perm-p">4. 您可以随时更换或删除头像。</text>
+        </view>
+        <view class="album-perm-section">
+          <text class="album-perm-sec-title">您的权利</text>
+          <text class="album-perm-p">1. 您有权拒绝此授权，拒绝后仍可使用文字头像。</text>
+          <text class="album-perm-p">2. 您随时可以通过重新点击头像再次进行授权。</text>
+          <text class="album-perm-p">3. 我们不会在未授权情况下读取您的相册内容。</text>
+        </view>
+        <view class="album-perm-spacer"></view>
+      </scroll-view>
+
+      <view class="album-perm-footer">
+        <view class="album-perm-check-row" bindtap="toggleAlbumAgree">
+          <view class="album-perm-checkbox {{albumAgreed ? 'album-perm-checkbox--checked' : ''}}">
+            <text class="album-perm-check-mark" wx:if="{{albumAgreed}}">✓</text>
+          </view>
+          <text class="album-perm-check-label">我已仔细阅读后同意</text>
+        </view>
+        <view class="album-perm-btns">
+          <button class="album-perm-btn-cancel" bindtap="cancelAlbumPermission">拒  绝</button>
+          <button class="album-perm-btn-go" bindtap="acceptAlbumPermission">同意并继续</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- Avatar zoom overlay -->
+  <view class="av-zoom-overlay" wx:if="{{showAvatarZoom}}" bindtap="closeAvatarZoom" catchtouchmove="noop">
+    <view class="av-zoom-frame" catchtap="noop">
+      <image class="av-zoom-img" src="{{appBaseUrl}}{{user.avatar}}?v={{avatarVersion}}" mode="aspectFit"></image>
+      <view class="av-zoom-badge" catchtap="onChooseAvatar">
+        <text class="av-zoom-badge-icon">+</text>
+      </view>
+    </view>
+    <text class="av-zoom-hint">轻触空白处关闭</text>
+  </view>
+
+  <!-- Edit modal -->
+  <view class="modal-mask" wx:if="{{showEdit}}" bindtap="hideEditModal">
+    <view class="modal-panel" catchtap="noop">
+      <text class="modal-title">修改资料</text>
+      <view class="modal-body">
+        <view class="m-field">
+          <text class="m-label">用户名</text>
+          <input class="m-input" value="{{editForm.username}}" bindinput="onEditField" data-field="username"/>
+        </view>
+        <view class="m-field">
+          <text class="m-label">年龄</text>
+          <input class="m-input" type="number" value="{{editForm.age}}" bindinput="onEditField" data-field="age"/>
+        </view>
+        <view class="m-field">
+          <text class="m-label">性别</text>
+          <picker mode="selector" range="{{genders}}" value="{{editForm.genderIdx}}" bindchange="onEditGender">
+            <view class="m-input picker-val">{{genders[editForm.genderIdx]}}</view>
+          </picker>
+        </view>
+      </view>
+      <view class="modal-actions">
+        <button class="ma-cancel" bindtap="hideEditModal">取消</button>
+        <button class="ma-save" bindtap="saveProfile">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

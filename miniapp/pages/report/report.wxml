@@ -1,0 +1,76 @@
+<view class="report-page">
+  <view class="report-header">
+    <text class="report-brand">健康报告</text>
+    <text class="report-desc">基于数据智能生成</text>
+  </view>
+
+  <view wx:if="{{report}}">
+    <!-- Overall rating -->
+    <view class="rating-block">
+      <view class="rating-circle {{report.overall_level === '健康' ? 'rc-health' : report.overall_level === '一般' ? 'rc-normal' : report.overall_level === '风险' ? 'rc-risk' : 'rc-danger'}}">
+        <text class="rating-text">{{report.overall_level}}</text>
+      </view>
+      <text class="rating-date">{{report.report_date}}</text>
+    </view>
+
+    <!-- Indicators -->
+    <view class="indicators-card">
+      <text class="ind-head">各项指标</text>
+      <view class="ind-row">
+        <text class="ind-name">BMI 指数</text>
+        <view class="ind-right">
+          <text class="ind-val">{{report.bmi_score}}</text>
+          <text class="ind-tag tag-{{report.bmi_status === '正常' ? 'health' : report.bmi_status === '偏瘦' ? 'normal' : 'risk'}}">{{report.bmi_status}}</text>
+        </view>
+      </view>
+      <view class="ind-row">
+        <text class="ind-name">血压</text>
+        <view class="ind-right">
+          <text class="ind-val">—</text>
+          <text class="ind-tag tag-{{report.blood_pressure_status === '正常' ? 'health' : 'risk'}}">{{report.blood_pressure_status}}</text>
+        </view>
+      </view>
+      <view class="ind-row">
+        <text class="ind-name">血糖</text>
+        <view class="ind-right">
+          <text class="ind-val">—</text>
+          <text class="ind-tag tag-{{report.blood_sugar_status === '正常' ? 'health' : 'risk'}}">{{report.blood_sugar_status}}</text>
+        </view>
+      </view>
+      <view class="ind-row">
+        <text class="ind-name">心率</text>
+        <view class="ind-right">
+          <text class="ind-val">—</text>
+          <text class="ind-tag tag-{{report.heart_rate_status === '正常' ? 'health' : 'risk'}}">{{report.heart_rate_status}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Analysis -->
+    <view class="text-card">
+      <text class="tc-title">综合分析</text>
+      <text class="tc-body">{{report.summary}}</text>
+    </view>
+
+    <!-- Suggestions -->
+    <view class="text-card">
+      <text class="tc-title">健康建议</text>
+      <text class="tc-body">{{report.suggestions}}</text>
+    </view>
+
+    <view class="regenerate">
+      <button class="regen-btn" bindtap="generateReport">重新生成</button>
+    </view>
+  </view>
+
+  <!-- Empty -->
+  <view class="empty-card" wx:if="{{!report && !loading}}">
+    <text class="empty-symbol">—</text>
+    <text class="empty-msg">暂无健康报告</text>
+    <button class="empty-gen" bindtap="generateReport">生成报告 →</button>
+  </view>
+
+  <view class="loading-mask" wx:if="{{loading}}">
+    <text>正在生成报告...</text>
+  </view>
+</view>

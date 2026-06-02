@@ -1,0 +1,167 @@
+<!-- AI饮食规划师 — Maison Privée -->
+<view class="diet-page">
+
+  <!-- Header -->
+  <view class="diet-header">
+    <text class="diet-title">AI 饮食规划师</text>
+    <text class="diet-subtitle">NUTRITION · 营养定制</text>
+    <view class="diet-header-rule"></view>
+  </view>
+
+  <!-- User info card -->
+  <view class="diet-form-card">
+    <view class="diet-form-row">
+      <view class="diet-field diet-field-half">
+        <text class="diet-label">身高 (cm)</text>
+        <input class="diet-input" type="digit" value="{{height}}" bindinput="onFieldInput" data-field="height" placeholder="170"/>
+      </view>
+      <view class="diet-field diet-field-half">
+        <text class="diet-label">体重 (kg)</text>
+        <input class="diet-input" type="digit" value="{{weight}}" bindinput="onFieldInput" data-field="weight" placeholder="65"/>
+      </view>
+    </view>
+
+    <view class="diet-form-row">
+      <view class="diet-field diet-field-half">
+        <text class="diet-label">年龄</text>
+        <input class="diet-input" type="number" value="{{age}}" bindinput="onFieldInput" data-field="age" placeholder="30"/>
+      </view>
+      <view class="diet-field diet-field-half">
+        <text class="diet-label">性别</text>
+        <picker mode="selector" range="{{genders}}" value="{{genderIdx}}" bindchange="onGenderChange">
+          <view class="diet-input diet-picker">{{genders[genderIdx]}}</view>
+        </picker>
+      </view>
+    </view>
+
+    <!-- Goal -->
+    <view class="diet-field">
+      <text class="diet-label">目标</text>
+      <view class="diet-goal-row">
+        <view class="diet-goal-chip {{goal === '减肥' ? 'diet-goal-chip--active' : ''}}"
+              bindtap="setGoal" data-goal="减肥">
+          <text class="diet-goal-text">减 肥</text>
+        </view>
+        <view class="diet-goal-chip {{goal === '增肌' ? 'diet-goal-chip--active' : ''}}"
+              bindtap="setGoal" data-goal="增肌">
+          <text class="diet-goal-text">增 肌</text>
+        </view>
+        <view class="diet-goal-chip {{goal === '碳循环' ? 'diet-goal-chip--active' : ''}}"
+              bindtap="setGoal" data-goal="碳循环">
+          <text class="diet-goal-text">碳循环</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="diet-form-row" wx:if="{{goal === '减肥' || goal === '增肌'}}">
+      <view class="diet-field diet-field-half">
+        <text class="diet-label">{{goal === '减肥' ? '目标减重 (kg)' : '目标增重 (kg)'}}</text>
+        <input class="diet-input" type="digit" value="{{targetKg}}" bindinput="onFieldInput" data-field="targetKg" placeholder="10"/>
+      </view>
+      <view class="diet-field diet-field-half">
+        <text class="diet-label">时间 (月)</text>
+        <input class="diet-input" type="number" value="{{targetMonths}}" bindinput="onFieldInput" data-field="targetMonths" placeholder="3"/>
+      </view>
+    </view>
+  </view>
+
+  <!-- Generate buttons -->
+  <view class="diet-btns">
+    <button class="diet-btn-primary" bindtap="generatePlan" disabled="{{loading}}">
+      {{loading ? '生成中...' : '生成今日计划'}}
+    </button>
+    <button class="diet-btn-outline" bindtap="generateWeekly" disabled="{{loading}}">
+      生成一周菜单
+    </button>
+  </view>
+
+  <!-- Disclaimer -->
+  <view class="diet-disclaimer" wx:if="{{planData}}">
+    <text class="diet-disc-text">⚠ 本饮食计划由AI生成，仅供参考，不代替专业营养师建议。</text>
+  </view>
+
+  <!-- User stats bar -->
+  <view class="diet-stats" wx:if="{{planData}}">
+    <view class="diet-stat-item">
+      <text class="diet-stat-val">{{planData.user_info.bmi}}</text>
+      <text class="diet-stat-lbl">BMI</text>
+    </view>
+    <view class="diet-stat-item">
+      <text class="diet-stat-val">{{planData.user_info.bmi_status}}</text>
+      <text class="diet-stat-lbl">状态</text>
+    </view>
+    <view class="diet-stat-item">
+      <text class="diet-stat-val">{{planData.user_info.daily_cal_target}}</text>
+      <text class="diet-stat-lbl">日目标 (kcal)</text>
+    </view>
+  </view>
+
+  <!-- 碳循环日标签 -->
+  <view class="diet-carb-badge" wx:if="{{planData && planData.user_info.carb_day}}">
+    <view class="dcb-dot dcb-dot--{{planData.user_info.carb_day}}"></view>
+    <text class="dcb-text">{{planData.user_info.carb_day_label}}</text>
+  </view>
+
+  <!-- Today's Plan -->
+  <view class="diet-plan" wx:if="{{planData && planData.today_plan}}">
+    <view class="diet-plan-section" wx:for="{{mealList}}" wx:key="meal">
+      <text class="diet-plan-meal-label">{{item.label}}</text>
+      <view class="diet-plan-card">
+        <view class="diet-plan-foods">
+          <view class="diet-food-row" wx:for="{{item.items}}" wx:for-item="food" wx:key="name">
+            <view class="diet-food-dot"></view>
+            <view class="diet-food-info">
+              <text class="diet-food-name">{{food.name}}</text>
+              <text class="diet-food-portion">{{food.portion}}</text>
+            </view>
+            <text class="diet-food-cal">{{food.calories}} kcal</text>
+          </view>
+        </view>
+        <view class="diet-plan-cal-row">
+          <text class="diet-plan-cal-label">小计</text>
+          <text class="diet-plan-cal-val">{{item.calories}} kcal</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Total -->
+    <view class="diet-total-card">
+      <text class="diet-total-label">全日摄入</text>
+      <text class="diet-total-val">{{planData.today_plan.total_calories}} kcal</text>
+    </view>
+
+    <!-- Sync button -->
+    <view class="diet-sync" bindtap="syncToHome">
+      <view class="dsync-icon-wrap">
+        <text class="dsync-icon">{{synced ? '✓' : '↻'}}</text>
+      </view>
+      <text class="dsync-text">{{synced ? '已同步至今日食谱' : '同步至今日食谱'}}</text>
+    </view>
+  </view>
+
+  <!-- Weekly Menu -->
+  <view class="diet-weekly" wx:if="{{weeklyData}}">
+    <text class="diet-weekly-title">一周菜单 · MENU HEBDOMADAIRE</text>
+    <view class="diet-weekly-card" wx:for="{{weeklyData.weekly_menu}}" wx:key="day">
+      <view class="diet-day-header">
+        <text class="diet-day-name">{{item.day}}</text>
+        <text class="diet-day-cal">{{item.day_calories}} kcal</text>
+      </view>
+      <view class="diet-day-meals">
+        <view class="diet-day-meal">
+          <text class="diet-day-meal-tag">早</text>
+          <text class="diet-day-meal-text" wx:for="{{item.breakfast}}" wx:for-item="f" wx:key="name">{{f.name}}{{index < item.breakfast.length - 1 ? '、' : ''}}</text>
+        </view>
+        <view class="diet-day-meal">
+          <text class="diet-day-meal-tag">午</text>
+          <text class="diet-day-meal-text" wx:for="{{item.lunch}}" wx:for-item="f" wx:key="name">{{f.name}}{{index < item.lunch.length - 1 ? '、' : ''}}</text>
+        </view>
+        <view class="diet-day-meal">
+          <text class="diet-day-meal-tag diet-day-meal-tag--dn">晚</text>
+          <text class="diet-day-meal-text" wx:for="{{item.dinner}}" wx:for-item="f" wx:key="name">{{f.name}}{{index < item.dinner.length - 1 ? '、' : ''}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+</view>

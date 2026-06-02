@@ -1,0 +1,105 @@
+<!-- AI拍照识别食物 — Maison Privée -->
+<view class="food-page">
+
+  <!-- Header -->
+  <view class="food-header">
+    <text class="food-title">AI 食物识别</text>
+    <text class="food-subtitle">SCANNER · 拍照分析</text>
+    <view class="food-header-rule"></view>
+  </view>
+
+  <!-- Upload zone -->
+  <view class="food-upload-card" wx:if="{{!imagePath && !loading}}">
+    <view class="food-upload-zone" bindtap="choosePhoto">
+      <text class="food-upload-icon">◇</text>
+      <text class="food-upload-text">拍照或选择照片</text>
+      <text class="food-upload-hint">支持 JPG / PNG，AI将自动识别食物</text>
+    </view>
+  </view>
+
+  <!-- Image preview + analyzing -->
+  <view class="food-preview-card" wx:if="{{imagePath}}">
+    <image class="food-preview-img" src="{{imagePath}}" mode="aspectFill"></image>
+
+    <view class="food-preview-meta" wx:if="{{!loading && !resultData}}">
+      <text class="food-preview-hint-text">已选择照片，点击分析</text>
+      <button class="food-analyze-btn" bindtap="analyzeFood">开始分析</button>
+      <button class="food-reselect-btn" bindtap="reselectPhoto">重新选择</button>
+    </view>
+
+    <!-- Loading -->
+    <view class="food-analyzing" wx:if="{{loading}}">
+      <text class="food-analyzing-text">AI 正在识别中...</text>
+    </view>
+  </view>
+
+  <!-- Results -->
+  <view class="food-results" wx:if="{{resultData}}">
+    <!-- Disclaimer -->
+    <view class="food-disclaimer">
+      <text class="food-disc-text">⚠ AI识别可能存在误差，营养成分数据仅供参考。</text>
+    </view>
+
+    <!-- Nutrition summary -->
+    <view class="food-nutrition-card">
+      <text class="food-nutrition-title">营养分析 · ANALYSE</text>
+      <view class="food-nutrition-grid">
+        <view class="food-nut-item">
+          <text class="food-nut-val">{{resultData.nutrition.total_calories}}</text>
+          <text class="food-nut-unit">kcal</text>
+          <text class="food-nut-label">热量</text>
+        </view>
+        <view class="food-nut-divider"></view>
+        <view class="food-nut-item">
+          <text class="food-nut-val">{{resultData.nutrition.total_protein}}</text>
+          <text class="food-nut-unit">g</text>
+          <text class="food-nut-label">蛋白质</text>
+        </view>
+        <view class="food-nut-divider"></view>
+        <view class="food-nut-item">
+          <text class="food-nut-val">{{resultData.nutrition.total_fat}}</text>
+          <text class="food-nut-unit">g</text>
+          <text class="food-nut-label">脂肪</text>
+        </view>
+        <view class="food-nut-divider"></view>
+        <view class="food-nut-item">
+          <text class="food-nut-val">{{resultData.nutrition.total_carbs}}</text>
+          <text class="food-nut-unit">g</text>
+          <text class="food-nut-label">碳水</text>
+        </view>
+      </view>
+
+      <!-- Meal ratio indicator -->
+      <view class="food-ratio-bar">
+        <view class="food-ratio-fill" style="width: {{ratioWidth}}%;"></view>
+      </view>
+      <text class="food-ratio-label">占一餐推荐量 {{resultData.nutrition.meal_ratio}}% · {{resultData.nutrition.level}}</text>
+    </view>
+
+    <!-- Recognized foods -->
+    <view class="food-list-card">
+      <text class="food-list-title">识别食物 · ALIMENTS</text>
+      <view class="food-list-item" wx:for="{{resultData.foods}}" wx:key="name">
+        <view class="food-list-accent"></view>
+        <view class="food-list-info">
+          <text class="food-list-name">{{item.name}}</text>
+          <text class="food-list-cat">{{item.category}}</text>
+        </view>
+        <view class="food-list-nuts">
+          <text class="food-list-nut">{{item.calories}} kcal</text>
+          <text class="food-list-nut">P:{{item.protein}} F:{{item.fat}} C:{{item.carbs}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Suggestion -->
+    <view class="food-suggestion-card">
+      <text class="food-sug-title">AI 建议 · CONSEIL</text>
+      <text class="food-sug-text">{{resultData.suggestion}}</text>
+    </view>
+
+    <!-- Re-scan -->
+    <button class="food-rescan-btn" bindtap="reselectPhoto">重新拍照识别</button>
+  </view>
+
+</view>

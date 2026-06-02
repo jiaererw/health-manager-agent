@@ -1,0 +1,112 @@
+.reg-page {
+  min-height: 100vh;
+  background: var(--bg-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 80rpx 56rpx;
+}
+
+.reg-container {
+  width: 100%;
+  max-width: 600rpx;
+}
+
+.reg-header {
+  margin-bottom: 72rpx;
+}
+
+.reg-brand {
+  display: block;
+  font-size: 56rpx;
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: 16rpx;
+}
+
+.reg-dot {
+  color: rgba(0,0,0,0.16);
+}
+
+.reg-subtitle {
+  display: block;
+  font-size: var(--font-sm);
+  font-weight: 300;
+  color: var(--text-tertiary);
+  letter-spacing: 3rpx;
+  margin-top: 16rpx;
+}
+
+.input-group {
+  margin-bottom: 38rpx;
+}
+
+.input-label {
+  display: block;
+  font-size: var(--font-xs);
+  font-weight: 400;
+  color: var(--text-tertiary);
+  letter-spacing: 5rpx;
+  margin-bottom: 20rpx;
+}
+
+.input-field {
+  width: 100%;
+  height: 100rpx;
+  background: transparent;
+  border: none;
+  border-bottom: 1rpx solid var(--border-card);
+  font-size: var(--font-md);
+  font-weight: 300;
+  color: var(--text-primary);
+  padding: 0;
+  transition: border-color var(--transition);
+}
+.input-field:focus {
+  border-bottom-color: var(--border-active);
+}
+
+.input-field::placeholder {
+  color: var(--text-disabled);
+  font-weight: 300;
+}
+
+.form-row {
+  display: flex;
+  gap: 36rpx;
+}
+
+.form-half {
+  flex: 1;
+}
+
+.picker-field {
+  display: flex;
+  align-items: center;
+  color: var(--text-primary);
+  font-weight: 300;
+}
+
+.reg-btn {
+  width: 100%;
+  height: 100rpx;
+  margin-top: 52rpx;
+  background: #222220;
+  color: #FFFFFF;
+  font-size: var(--font-md);
+  font-weight: 400;
+  letter-spacing: 10rpx;
+  border: none;
+  border-radius: var(--radius);
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.reg-btn:active {
+  opacity: 0.80;
+  transform: scale(0.988);
+}
+
+.reg-btn[disabled] {
+  opacity: 0.24;
+  transform: none;
+}

@@ -1,0 +1,42 @@
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+
+# ===== 环境变量 =====
+.env
+.env.local
+
+# ===== 运行时文件 =====
+backend/uploads/
+backend/logs/
+*.log
+
+# ===== AI 模型 =====
+*.pkl
+
+# ===== 微信小程序 =====
+miniapp/project.private.config.json
+
+# ===== IDE =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+
+# ===== Claude / 其他 AI 工具 =====
+CLAUDE.md
+.cursor/
+.claude/

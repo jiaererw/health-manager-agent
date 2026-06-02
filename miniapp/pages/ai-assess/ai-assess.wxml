@@ -1,0 +1,56 @@
+<view class="ai-page">
+  <view class="ai-header">
+    <text class="ai-brand">AI 评估</text>
+    <text class="ai-desc">决策树算法 · 智能健康分析</text>
+  </view>
+
+  <!-- Data preview -->
+  <view class="preview-area" wx:if="{{latestHealth}}">
+    <text class="preview-label">当前数据</text>
+    <view class="preview-list">
+      <view class="pv-row"><text class="pv-k">BMI</text><text class="pv-v">{{latestHealth.bmi}}</text></view>
+      <view class="pv-row"><text class="pv-k">血压</text><text class="pv-v">{{latestHealth.systolic_bp}} / {{latestHealth.diastolic_bp}} mmHg</text></view>
+      <view class="pv-row"><text class="pv-k">血糖</text><text class="pv-v">{{latestHealth.blood_sugar}} mmol/L</text></view>
+      <view class="pv-row"><text class="pv-k">心率</text><text class="pv-v">{{latestHealth.heart_rate}} bpm</text></view>
+    </view>
+  </view>
+
+  <view class="preview-area empty-preview" wx:else>
+    <text class="empty-icon">—</text>
+    <text class="empty-msg">暂无健康数据</text>
+    <button class="empty-btn" bindtap="goHealthForm">去录入 →</button>
+  </view>
+
+  <!-- Action -->
+  <view class="assess-action" wx:if="{{latestHealth}}">
+    <button class="assess-btn" bindtap="handleAssess" loading="{{loading}}" disabled="{{loading}}">
+      {{loading ? '分析中...' : '开始评估'}}
+    </button>
+  </view>
+
+  <!-- Result -->
+  <view class="result-block" wx:if="{{result}}">
+    <view class="result-divider"></view>
+    <view class="result-level-badge {{resultLevelClass}}">
+      <text class="rl-text">{{result.health_level}}</text>
+    </view>
+
+    <view class="score-section">
+      <text class="score-label">风险评分</text>
+      <view class="score-track">
+        <view class="score-fill" style="width:{{result.score}}%; background:{{scoreColor}}"></view>
+      </view>
+      <text class="score-num">{{result.score}}</text>
+    </view>
+
+    <view class="result-text-block">
+      <text class="rt-title">健康建议</text>
+      <text class="rt-body">{{result.suggestion}}</text>
+    </view>
+
+    <view class="result-text-block">
+      <text class="rt-title">风险分析</text>
+      <text class="rt-body">{{result.risk_analysis}}</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,16 @@
+<view class="splash">
+  <view class="bg-grid"></view>
+  <view class="splash-content">
+    <view class="logo-area">
+      <view class="logo-mark">
+        <text class="logo-symbol">+</text>
+      </view>
+      <text class="logo-text">HEALTH<text class="logo-dot">.</text></text>
+      <text class="logo-subtitle">PERSONAL WELLNESS MONITOR</text>
+    </view>
+    <view class="splash-line"></view>
+    <view class="splash-footer">
+      <text class="version">V 1.0.0</text>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,60 @@
+{
+  "pages": [
+    "pages/splash/splash",
+    "pages/intro/intro",
+    "pages/login/login",
+    "pages/register/register",
+    "pages/home/home",
+    "pages/health-form/health-form",
+    "pages/ai-assess/ai-assess",
+    "pages/report/report",
+    "pages/history/history",
+    "pages/trends/trends",
+    "pages/profile/profile",
+    "pages/reminder/reminder",
+    "pages/medication/medication",
+    "pages/diet/diet",
+    "pages/food-scan/food-scan"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#F2EDE6",
+    "navigationBarTitleText": "健康管理",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F2EDE6"
+  },
+  "tabBar": {
+    "color": "#B0A89C",
+    "selectedColor": "#7A6D60",
+    "backgroundColor": "#FAFAF8",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/trends/trends",
+        "text": "趋势",
+        "iconPath": "images/tab-trend.png",
+        "selectedIconPath": "images/tab-trend-active.png"
+      },
+      {
+        "pagePath": "pages/history/history",
+        "text": "记录",
+        "iconPath": "images/tab-history.png",
+        "selectedIconPath": "images/tab-history-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的",
+        "iconPath": "images/tab-me.png",
+        "selectedIconPath": "images/tab-me-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

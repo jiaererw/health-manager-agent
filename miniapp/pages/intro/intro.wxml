@@ -1,0 +1,136 @@
+<view class="root">
+  <view class="intro-page">
+    <!-- Stage 1 — Eclipse Sigil, centered, breathing -->
+    <view class="mark-stage">
+      <view class="vogue-mark">
+        <view class="em-halo"></view>
+        <view class="em-orbit"></view>
+        <view class="em-aura"></view>
+        <view class="em-disc">
+          <view class="em-disc-rim"></view>
+          <view class="em-sigil">
+            <view class="em-sigil-bar em-sigil-bar--h"></view>
+            <view class="em-sigil-bar em-sigil-bar--v"></view>
+            <view class="em-sigil-nucleus"></view>
+          </view>
+        </view>
+        <view class="em-particle em-p0"><text class="em-p-char em-p-diamond">✦</text></view>
+        <view class="em-particle em-p1"><text class="em-p-char em-p-ring">◦</text></view>
+        <view class="em-particle em-p2"><text class="em-p-char em-p-sparkle">✧</text></view>
+        <view class="em-particle em-p3"><text class="em-p-char em-p-dot">●</text></view>
+        <view class="em-particle em-p4"><text class="em-p-char em-p-diamond">◈</text></view>
+        <view class="em-particle em-p5"><text class="em-p-char em-p-ring">◦</text></view>
+        <view class="em-particle em-p6"><text class="em-p-char em-p-sparkle">◇</text></view>
+        <view class="em-particle em-p7"><text class="em-p-char em-p-dot">·</text></view>
+      </view>
+    </view>
+
+    <!-- Stage 2 — Typography, centered, generous -->
+    <view class="type-stage">
+      <text class="hero-label">YOUR PERSONAL</text>
+      <text class="hero-title">AI 健康管理</text>
+      <view class="hero-rule"></view>
+      <text class="hero-sub">你的私人健康助手</text>
+    </view>
+
+    <!-- Architectural divider -->
+    <view class="arch-divider"></view>
+
+    <!-- Stage 3 — Dual CTAs, both full-width, equally prominent -->
+    <view class="cta-stage">
+      <button class="cta-btn cta-btn--dark" bindtap="goLogin">登 录</button>
+      <button class="cta-btn cta-btn--warm" bindtap="goRegister">注 册</button>
+    </view>
+
+    <!-- Stage 4 — Guest whisper -->
+    <view class="guest-whisper">
+      <text class="guest-link" bindtap="goGuest">不想注册？可以啊可以啊</text>
+      <text class="guest-hint">GUEST MODE · DATA WILL NOT BE SAVED</text>
+    </view>
+  </view>
+
+  <!-- ═══════════════════════════
+       Agreement overlay
+       ═══════════════════════════ -->
+  <view class="agree-overlay" wx:if="{{showAgreement}}" catchtouchmove="noop">
+    <view class="agree-panel">
+      <view class="agree-hd">
+        <text class="agree-hd-label">PRIVACY & TERMS</text>
+        <text class="agree-hd-title">用户协议与隐私政策</text>
+        <view class="agree-hd-rule"></view>
+      </view>
+
+      <scroll-view class="agree-body" scroll-y>
+        <view class="agree-section">
+          <text class="agree-sec-title">《腾讯健康系统个人信息保护规则》</text>
+          <text class="agree-p">本小程序尊重并保护所有使用服务用户的个人隐私权。为了给您提供更准确、更有个性化的服务，本小程序会按照本隐私权政策的规定使用和披露您的个人信息。</text>
+          <text class="agree-p">本小程序将以高度的勤勉、审慎义务对待您的个人信息。除本隐私权政策另有规定外，在未征得您事先许可的情况下，本小程序不会将这些信息对外披露或向第三方提供。</text>
+        </view>
+
+        <view class="agree-section">
+          <text class="agree-sec-title">信息收集与使用</text>
+          <text class="agree-p">1. 在您注册本小程序帐号时，您需要提供手机号码或微信授权信息作为账户标识。</text>
+          <text class="agree-p">2. 在您使用健康评估服务时，我们需要收集您的年龄、性别、身高、体重、血压、血糖、心率、疾病史等健康相关信息，以用于AI健康风险分析。</text>
+          <text class="agree-p">3. 我们可能会使用您的健康数据进行统计分析以优化AI预测模型，所有数据均会进行脱敏处理。</text>
+          <text class="agree-p">4. 您在使用过程中产生的评估记录和健康报告，将保存在您的账户下，方便您随时查看历史数据。</text>
+        </view>
+
+        <view class="agree-section">
+          <text class="agree-sec-title">信息安全与存储</text>
+          <text class="agree-p">1. 您的个人信息和健康数据将采用加密传输和存储，保障数据安全。</text>
+          <text class="agree-p">2. 我们建立了完善的数据安全管理体系，防止您的个人信息遭到未经授权的访问、使用、修改或披露。</text>
+          <text class="agree-p">3. 在未获得您明确授权的情况下，我们不会将您的个人信息转让给任何公司、组织和个人。</text>
+        </view>
+
+        <view class="agree-section">
+          <text class="agree-sec-title">用户服务协议</text>
+          <text class="agree-p">1. 本小程序提供的AI健康评估结果仅供参考，不构成医疗诊断或治疗建议。如有身体不适，请及时就医。</text>
+          <text class="agree-p">2. 用户应保证提供的健康信息真实、准确、完整，因提供虚假信息导致的评估偏差由用户自行承担。</text>
+          <text class="agree-p">3. 用户不得利用本小程序从事违法违规活动，不得上传或传播含有病毒、恶意代码的内容。</text>
+        </view>
+
+        <view class="agree-section">
+          <text class="agree-sec-title">免责声明</text>
+          <text class="agree-p">1. 因不可抗力、系统维护、网络故障等原因导致的服务中断，本小程序不承担相应责任。</text>
+          <text class="agree-p">2. AI健康评估模型基于现有医学知识和数据进行训练，但无法保证100%的准确性。</text>
+          <text class="agree-p">3. 本小程序保留随时修改或中断服务的权利，无需事先通知用户。</text>
+        </view>
+
+        <view class="agree-section">
+          <text class="agree-sec-title">第三方SDK</text>
+          <text class="agree-p">本小程序使用的微信小程序平台SDK可能会收集部分设备信息，用于提供基础服务。具体信息收集范围请参见《微信隐私保护指引》。</text>
+        </view>
+
+        <view class="agree-section">
+          <text class="agree-sec-title">未成年人保护</text>
+          <text class="agree-p">若您是未满18周岁的未成年人，请在监护人陪同下阅读本协议，并在取得监护人同意后使用本服务。</text>
+        </view>
+
+        <view class="agree-section">
+          <text class="agree-sec-title">联系我们</text>
+          <text class="agree-p">如您对本隐私政策有任何疑问、意见或建议，可通过小程序内"我的-联系客服"与我们取得联系。我们将在15个工作日内回复您的请求。</text>
+        </view>
+
+        <view class="agree-section">
+          <text class="agree-sec-title">协议更新</text>
+          <text class="agree-p">本隐私政策可能会根据法律法规变化及业务需要进行更新。更新后的政策将在本小程序中公布，重大变更将以显著方式通知您。继续使用本服务即表示您同意受更新后政策的约束。</text>
+        </view>
+
+        <view class="agree-spacer"></view>
+      </scroll-view>
+
+      <view class="agree-footer">
+        <view class="agree-check-row" bindtap="toggleAgree">
+          <view class="agree-checkbox {{agreed ? 'agree-checkbox--checked' : ''}}">
+            <text class="agree-check-mark" wx:if="{{agreed}}">✓</text>
+          </view>
+          <text class="agree-check-label">我已仔细阅读后同意</text>
+        </view>
+        <view class="agree-btns">
+          <button class="agree-btn-go" bindtap="acceptAgreement">进 入</button>
+          <text class="agree-guest" bindtap="goGuest">游客模式浏览</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

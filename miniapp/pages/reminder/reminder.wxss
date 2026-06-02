@@ -1,0 +1,132 @@
+.rem-page {
+  min-height: 100vh;
+  background: var(--bg-deep);
+  padding: 44rpx 32rpx 60rpx;
+}
+
+.rem-header {
+  margin-bottom: 44rpx;
+}
+
+.rem-brand {
+  display: block;
+  font-size: var(--font-xxl);
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: 6rpx;
+}
+
+.rem-desc {
+  display: block;
+  font-size: var(--font-xs);
+  font-weight: 300;
+  color: var(--text-tertiary);
+  letter-spacing: 3rpx;
+  margin-top: 8rpx;
+}
+
+/* Card */
+.rem-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: var(--shadow);
+}
+
+.rem-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.rem-left {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.rem-icon {
+  font-size: 32rpx;
+  color: var(--text-tertiary);
+}
+
+.rem-name {
+  display: block;
+  font-size: var(--font-md);
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: 2rpx;
+}
+
+.rem-meta {
+  display: block;
+  font-size: var(--font-xs);
+  font-weight: 300;
+  color: var(--text-tertiary);
+  letter-spacing: 2rpx;
+  margin-top: 6rpx;
+}
+
+/* Extra picker */
+.rem-extra {
+  margin-top: 28rpx;
+  padding-top: 28rpx;
+  border-top: 1rpx solid var(--border-subtle);
+}
+
+.extra-label {
+  font-size: var(--font-xs);
+  font-weight: 400;
+  color: var(--text-tertiary);
+  letter-spacing: 3rpx;
+  margin-bottom: 18rpx;
+  display: block;
+}
+
+.extra-opts {
+  display: flex;
+  gap: 14rpx;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.extra-opt {
+  width: 90rpx;
+  height: 68rpx;
+  background: var(--bg-input);
+  border: 1rpx solid var(--border-card);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--font-xs);
+  font-weight: 300;
+  color: var(--text-secondary);
+  transition: border-color var(--transition), background var(--transition), color var(--transition);
+}
+
+.extra-opt.opt-on {
+  border-color: var(--accent);
+  color: var(--text-primary);
+  font-weight: 400;
+  background: rgba(132,117,102,0.06);
+}
+
+.opt-unit {
+  font-size: var(--font-xs);
+  font-weight: 300;
+  color: var(--text-tertiary);
+  margin-left: 6rpx;
+}
+
+.time-field {
+  background: var(--bg-input);
+  border: 1rpx solid var(--border-card);
+  border-radius: var(--radius);
+  padding: 18rpx 28rpx;
+  font-size: var(--font-md);
+  font-weight: 300;
+  color: var(--text-primary);
+  text-align: center;
+}

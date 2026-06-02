@@ -1,0 +1,113 @@
+<!-- AI用药助手 — Maison Privée -->
+<view class="med-page">
+
+  <!-- Header -->
+  <view class="med-header">
+    <text class="med-title">AI 用药助手</text>
+    <text class="med-subtitle">MÉDICAMENT · 药品查询</text>
+    <view class="med-header-rule"></view>
+  </view>
+
+  <!-- Search -->
+  <view class="med-search-card">
+    <view class="med-search-row">
+      <input class="med-search-input"
+             placeholder="输入药品名称，如：布洛芬"
+             value="{{keyword}}"
+             bindinput="onKeywordInput"
+             bindconfirm="doSearch"
+             confirm-type="search"/>
+      <view class="med-search-btn" bindtap="doSearch">
+        <text class="med-search-btn-icon">↗</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Hot/common meds -->
+  <view class="med-hot" wx:if="{{!searchResult && !loading}}">
+    <text class="med-hot-label">常用药品</text>
+    <view class="med-hot-tags">
+      <view class="med-hot-tag" wx:for="{{hotMeds}}" wx:key="id" bindtap="onHotTap" data-name="{{item.name}}">
+        <text class="med-hot-tag-text">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Loading -->
+  <view class="med-loading" wx:if="{{loading}}">
+    <text class="med-loading-text">查询中...</text>
+  </view>
+
+  <!-- Search results -->
+  <view class="med-results" wx:if="{{searchResult && searchResult.length > 0}}">
+    <view class="med-result-card"
+          wx:for="{{searchResult}}"
+          wx:key="id"
+          bindtap="showDetail"
+          data-id="{{item.id}}"
+          data-name="{{item.name}}">
+      <view class="med-r-left">
+        <view class="med-r-accent"></view>
+        <view class="med-r-info">
+          <text class="med-r-name">{{item.name}}</text>
+          <text class="med-r-cat">{{item.category}}</text>
+        </view>
+      </view>
+      <text class="med-r-arr">→</text>
+    </view>
+  </view>
+
+  <!-- No results -->
+  <view class="med-empty" wx:if="{{searchResult !== null && searchResult.length === 0 && !loading}}">
+    <text class="med-empty-icon">◇</text>
+    <text class="med-empty-text">未找到相关药品</text>
+    <text class="med-empty-hint">请尝试其他关键词</text>
+  </view>
+
+  <!-- Detail overlay -->
+  <view class="med-detail-overlay" wx:if="{{showDetailPanel}}" bindtap="closeDetail" catchtouchmove="noop">
+    <view class="med-detail-panel" catchtap="noop">
+      <!-- Name -->
+      <text class="med-d-name">{{detail.name}}</text>
+      <text class="med-d-cat">{{detail.category}}</text>
+      <view class="med-d-rule"></view>
+
+      <scroll-view class="med-d-body" scroll-y>
+        <view class="med-d-section" wx:if="{{detail.efficacy}}">
+          <text class="med-d-sec-title">功效</text>
+          <text class="med-d-sec-text">{{detail.efficacy}}</text>
+        </view>
+
+        <view class="med-d-section" wx:if="{{detail.indications}}">
+          <text class="med-d-sec-title">适用症</text>
+          <text class="med-d-sec-text">{{detail.indications}}</text>
+        </view>
+
+        <view class="med-d-section" wx:if="{{detail.precautions}}">
+          <text class="med-d-sec-title">注意事项</text>
+          <text class="med-d-sec-text">{{detail.precautions}}</text>
+        </view>
+
+        <view class="med-d-section" wx:if="{{detail.side_effects}}">
+          <text class="med-d-sec-title">常见副作用</text>
+          <text class="med-d-sec-text">{{detail.side_effects}}</text>
+        </view>
+
+        <view class="med-d-section" wx:if="{{detail.dosage}}">
+          <text class="med-d-sec-title">用法用量</text>
+          <text class="med-d-sec-text">{{detail.dosage}}</text>
+        </view>
+      </scroll-view>
+
+      <!-- Disclaimer -->
+      <view class="med-d-disclaimer">
+        <text class="med-d-disc-text">⚠ 本信息仅供参考，不代替医生诊断。用药前请仔细阅读说明书，并在医师指导下使用。</text>
+      </view>
+
+      <view class="med-d-close" bindtap="closeDetail">
+        <text class="med-d-close-text">关闭</text>
+      </view>
+    </view>
+  </view>
+
+</view>

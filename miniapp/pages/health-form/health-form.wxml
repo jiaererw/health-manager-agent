@@ -1,0 +1,77 @@
+<view class="form-page">
+  <view class="form-header">
+    <text class="form-brand">录入数据</text>
+    <text class="form-desc">记录今日健康状况</text>
+  </view>
+
+  <view class="form-body">
+    <!-- BMI section -->
+    <view class="section">
+      <text class="section-label">身体测量</text>
+      <view class="row">
+        <view class="field half">
+          <text class="field-label">身高 CM</text>
+          <input class="field-input" type="digit" placeholder="170" value="{{height}}" bindinput="onFieldChange" data-field="height"/>
+        </view>
+        <view class="field half">
+          <text class="field-label">体重 KG</text>
+          <input class="field-input" type="digit" placeholder="65" value="{{weight}}" bindinput="onFieldChange" data-field="weight"/>
+        </view>
+      </view>
+      <view class="bmi-strip" wx:if="{{bmi}}">
+        <text class="bmi-num">{{bmi}}</text>
+        <text class="bmi-tag {{bmiLevel}}">{{bmiStatus}}</text>
+      </view>
+    </view>
+
+    <!-- BP section -->
+    <view class="section">
+      <text class="section-label">心血管</text>
+      <view class="row">
+        <view class="field half">
+          <text class="field-label">收缩压 MMHG</text>
+          <input class="field-input" type="number" placeholder="120" value="{{systolic_bp}}" bindinput="onFieldChange" data-field="systolic_bp"/>
+        </view>
+        <view class="field half">
+          <text class="field-label">舒张压 MMHG</text>
+          <input class="field-input" type="number" placeholder="80" value="{{diastolic_bp}}" bindinput="onFieldChange" data-field="diastolic_bp"/>
+        </view>
+      </view>
+    </view>
+
+    <!-- Metabolic -->
+    <view class="section">
+      <text class="section-label">代谢指标</text>
+      <view class="row">
+        <view class="field half">
+          <text class="field-label">血糖 MMOL/L</text>
+          <input class="field-input" type="digit" placeholder="5.2" value="{{blood_sugar}}" bindinput="onFieldChange" data-field="blood_sugar"/>
+        </view>
+        <view class="field half">
+          <text class="field-label">心率 BPM</text>
+          <input class="field-input" type="number" placeholder="72" value="{{heart_rate}}" bindinput="onFieldChange" data-field="heart_rate"/>
+        </view>
+      </view>
+    </view>
+
+    <!-- History -->
+    <view class="section">
+      <text class="section-label">病史</text>
+      <textarea class="field-textarea" placeholder="请描述您的病史（可选）" value="{{medical_history}}" bindinput="onFieldChange" data-field="medical_history" auto-height maxlength="500"/>
+    </view>
+
+    <!-- Date -->
+    <view class="section">
+      <text class="section-label">日期</text>
+      <picker mode="date" value="{{record_date}}" bindchange="onDateChange">
+        <view class="field-input date-pick">{{record_date || '选择日期'}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="submit-area">
+    <button class="submit-btn" bindtap="handleSubmit" loading="{{loading}}" disabled="{{loading}}">
+      {{loading ? '保存中...' : '保 存 记 录'}}
+    </button>
+  </view>
+</view>

@@ -1,0 +1,56 @@
+<view class="hist-page">
+  <view class="hist-header">
+    <text class="hist-brand">历史记录</text>
+  </view>
+
+  <!-- Filter -->
+  <view class="filter-strip">
+    <picker mode="date" value="{{startDate}}" bindchange="onStartChange">
+      <view class="filter-field">{{startDate || '开始'}}</view>
+    </picker>
+    <text class="filter-sep">—</text>
+    <picker mode="date" value="{{endDate}}" bindchange="onEndChange">
+      <view class="filter-field">{{endDate || '结束'}}</view>
+    </picker>
+    <view class="filter-go" bindtap="loadRecords">筛选</view>
+  </view>
+
+  <view wx:if="{{records.length > 0}}">
+    <view class="rec-card" wx:for="{{records}}" wx:key="id">
+      <view class="rec-top">
+        <text class="rec-date">{{item.record_date}}</text>
+        <text class="rec-del" bindtap="deleteRecord" data-id="{{item.id}}">删除</text>
+      </view>
+      <view class="rec-metrics">
+        <view class="rec-m">
+          <text class="rec-mv">{{item.bmi || '--'}}</text>
+          <text class="rec-mk">BMI</text>
+        </view>
+        <view class="rec-m">
+          <text class="rec-mv">{{item.systolic_bp || '--'}}/{{item.diastolic_bp || '--'}}</text>
+          <text class="rec-mk">血压</text>
+        </view>
+        <view class="rec-m">
+          <text class="rec-mv">{{item.blood_sugar || '--'}}</text>
+          <text class="rec-mk">血糖</text>
+        </view>
+        <view class="rec-m">
+          <text class="rec-mv">{{item.heart_rate || '--'}}</text>
+          <text class="rec-mk">心率</text>
+        </view>
+      </view>
+      <view class="rec-foot" bindtap="viewDetail" data-id="{{item.id}}">
+        <text class="rec-link">查看详情 →</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{records.length === 0 && !loading}}">
+    <text class="empty-icon">—</text>
+    <text class="empty-text">暂无健康记录</text>
+  </view>
+
+  <view class="loading-mask" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

@@ -1,0 +1,265 @@
+/* ============================================
+   健康管理小程序 — 奢感极简 · Luxury Minimalism
+   Refined · Understated · Typographic
+   ============================================ */
+
+/* ---- CSS Variables ---- */
+page {
+  --bg-deep:       #EAE5DE;
+  --bg-base:       #F2EDE6;
+  --bg-surface:    #EBE5DC;
+  --bg-card:       #FCFAF7;
+  --bg-elevated:   #FDFCF9;
+  --bg-input:      #F4F0EA;
+
+  --border-subtle: rgba(0,0,0,0.04);
+  --border-card:   rgba(0,0,0,0.07);
+  --border-active: rgba(0,0,0,0.13);
+
+  --text-primary:  rgba(0,0,0,0.82);
+  --text-secondary:rgba(0,0,0,0.48);
+  --text-tertiary: rgba(0,0,0,0.32);
+  --text-disabled: rgba(0,0,0,0.14);
+
+  --accent:        #847566;
+  --accent-warm:   #AD8B63;
+  --accent-cool:   #769486;
+
+  --status-health: #5A885A;
+  --status-normal: #5A7688;
+  --status-risk:   #AD8E50;
+  --status-danger: #AD645E;
+
+  --glow-warm:     rgba(132,117,102,0.08);
+  --glow-cool:     rgba(118,148,134,0.06);
+
+  --font-xxl:      52rpx;
+  --font-xl:       40rpx;
+  --font-lg:       34rpx;
+  --font-md:       30rpx;
+  --font-sm:       26rpx;
+  --font-xs:       22rpx;
+
+  --radius-sm:     4rpx;
+  --radius:        10rpx;
+  --radius-lg:     16rpx;
+  --radius-xl:     20rpx;
+  --radius-full:   9999rpx;
+
+  --space-xs:      12rpx;
+  --space-sm:      20rpx;
+  --space:         30rpx;
+  --space-md:      40rpx;
+  --space-lg:      56rpx;
+  --space-xl:      76rpx;
+
+  --shadow-sm:     0 1rpx 6rpx rgba(0,0,0,0.035);
+  --shadow:        0 2rpx 14rpx rgba(0,0,0,0.05);
+  --shadow-md:     0 4rpx 22rpx rgba(0,0,0,0.07);
+  --shadow-lg:     0 6rpx 30rpx rgba(0,0,0,0.10);
+
+  --transition:    0.22s cubic-bezier(0.25, 0, 0.25, 1);
+
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-size: var(--font-md);
+  font-family: "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", -apple-system, "Microsoft YaHei UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* ---- Global Reset ---- */
+view, text, image, input, button, scroll-view, navigator {
+  box-sizing: border-box;
+}
+
+/* ---- Cards ---- */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  padding: var(--space);
+}
+
+.card-sm {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: var(--space-sm);
+}
+
+.card-elevated {
+  background: var(--bg-elevated);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+/* ---- Buttons ---- */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 96rpx;
+  border-radius: var(--radius);
+  background: #222220;
+  color: #FFFFFF;
+  font-size: var(--font-md);
+  font-weight: 400;
+  letter-spacing: 6rpx;
+  border: none;
+  transition: opacity var(--transition), transform var(--transition);
+}
+.btn-primary:active {
+  opacity: 0.80;
+  transform: scale(0.988);
+}
+.btn-primary[disabled] {
+  opacity: 0.24;
+  transform: none;
+}
+
+.btn-outline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+  font-weight: 300;
+  border: 1rpx solid var(--border-active);
+  letter-spacing: 3rpx;
+  transition: background var(--transition), border-color var(--transition);
+}
+.btn-outline:active {
+  background: var(--bg-surface);
+  border-color: rgba(0,0,0,0.16);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: var(--font-sm);
+  font-weight: 300;
+  border: none;
+  padding: var(--space-sm) var(--space);
+  transition: color var(--transition);
+}
+.btn-ghost:active { color: var(--text-primary); }
+
+/* ---- Typography ---- */
+.page-title {
+  font-size: var(--font-xxl);
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: 4rpx;
+}
+.page-subtitle {
+  font-size: var(--font-sm);
+  font-weight: 300;
+  color: var(--text-tertiary);
+  letter-spacing: 2rpx;
+  margin-top: var(--space-xs);
+}
+
+.section-label {
+  font-size: var(--font-xs);
+  font-weight: 400;
+  color: var(--text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 6rpx;
+  margin-bottom: var(--space-sm);
+}
+
+/* ---- Form ---- */
+.form-group {
+  margin-bottom: var(--space);
+}
+.form-label {
+  display: block;
+  font-size: var(--font-xs);
+  font-weight: 400;
+  color: var(--text-tertiary);
+  letter-spacing: 4rpx;
+  margin-bottom: var(--space-sm);
+}
+.form-input {
+  width: 100%;
+  height: 92rpx;
+  background: var(--bg-input);
+  border: 1rpx solid var(--border-card);
+  border-radius: var(--radius);
+  padding: 0 var(--space);
+  font-size: var(--font-md);
+  font-weight: 300;
+  color: var(--text-primary);
+  transition: border-color var(--transition);
+}
+.form-input:focus {
+  border-color: var(--border-active);
+}
+.form-input::placeholder {
+  color: var(--text-disabled);
+  font-weight: 300;
+}
+
+/* ---- Tags ---- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 6rpx 18rpx;
+  border-radius: var(--radius-full);
+  font-size: var(--font-xs);
+  font-weight: 400;
+  letter-spacing: 2rpx;
+}
+.tag-health  { background: rgba(90,136,90,0.10); color: var(--status-health); }
+.tag-normal  { background: rgba(90,118,136,0.10); color: var(--status-normal); }
+.tag-risk    { background: rgba(173,142,80,0.10);  color: var(--status-risk); }
+.tag-danger  { background: rgba(173,100,94,0.10);  color: var(--status-danger); }
+
+/* ---- Empty State ---- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xl) var(--space);
+}
+.empty-state .empty-icon {
+  font-size: 80rpx;
+  opacity: 0.12;
+  margin-bottom: var(--space);
+}
+.empty-state .empty-text {
+  font-size: var(--font-sm);
+  font-weight: 300;
+  color: var(--text-tertiary);
+  letter-spacing: 2rpx;
+}
+
+/* ---- Loading ---- */
+.loading-mask {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  inset: 0;
+  background: rgba(242,237,230,0.88);
+  z-index: 999;
+}
+
+/* ---- Divider ---- */
+.divider {
+  height: 1rpx;
+  background: var(--border-card);
+  margin: var(--space) 0;
+}
+
+.divider-thin {
+  height: 1rpx;
+  background: var(--border-subtle);
+}

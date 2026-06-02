@@ -1,0 +1,71 @@
+<view class="rem-page">
+  <view class="rem-header">
+    <text class="rem-brand">健康提醒</text>
+    <text class="rem-desc">设置您的提醒偏好</text>
+  </view>
+
+  <!-- Water -->
+  <view class="rem-card">
+    <view class="rem-row">
+      <view class="rem-left">
+        <text class="rem-icon">●</text>
+        <view class="rem-info">
+          <text class="rem-name">喝水提醒</text>
+          <text class="rem-meta">每 {{reminder.water_interval || 60}} 分钟</text>
+        </view>
+      </view>
+      <switch checked="{{reminder.water_reminder}}" bindchange="onSwitch" data-key="water_reminder" color="#888"/>
+    </view>
+    <view class="rem-extra" wx:if="{{reminder.water_reminder}}">
+      <text class="extra-label">间隔时间</text>
+      <view class="extra-opts">
+        <view class="extra-opt {{reminder.water_interval === 30 ? 'opt-on' : ''}}" bindtap="setInterval" data-val="30">30</view>
+        <view class="extra-opt {{reminder.water_interval === 45 ? 'opt-on' : ''}}" bindtap="setInterval" data-val="45">45</view>
+        <view class="extra-opt {{reminder.water_interval === 60 ? 'opt-on' : ''}}" bindtap="setInterval" data-val="60">60</view>
+        <view class="extra-opt {{reminder.water_interval === 90 ? 'opt-on' : ''}}" bindtap="setInterval" data-val="90">90</view>
+        <view class="extra-opt {{reminder.water_interval === 120 ? 'opt-on' : ''}}" bindtap="setInterval" data-val="120">120</view>
+        <text class="opt-unit">min</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Exercise -->
+  <view class="rem-card">
+    <view class="rem-row">
+      <view class="rem-left">
+        <text class="rem-icon">◉</text>
+        <view class="rem-info">
+          <text class="rem-name">运动提醒</text>
+          <text class="rem-meta">{{reminder.exercise_reminder ? '每天 ' + (reminder.exercise_time || '08:00') : '已关闭'}}</text>
+        </view>
+      </view>
+      <switch checked="{{reminder.exercise_reminder}}" bindchange="onSwitch" data-key="exercise_reminder" color="#888"/>
+    </view>
+    <view class="rem-extra" wx:if="{{reminder.exercise_reminder}}">
+      <text class="extra-label">提醒时间</text>
+      <picker mode="time" value="{{reminder.exercise_time}}" bindchange="onTimeChange">
+        <view class="time-field">{{reminder.exercise_time || '08:00'}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- Checkup -->
+  <view class="rem-card">
+    <view class="rem-row">
+      <view class="rem-left">
+        <text class="rem-icon">◎</text>
+        <view class="rem-info">
+          <text class="rem-name">体检提醒</text>
+          <text class="rem-meta">{{reminder.checkup_reminder ? '每年 ' + (reminder.checkup_date || '01-15') : '已关闭'}}</text>
+        </view>
+      </view>
+      <switch checked="{{reminder.checkup_reminder}}" bindchange="onSwitch" data-key="checkup_reminder" color="#888"/>
+    </view>
+    <view class="rem-extra" wx:if="{{reminder.checkup_reminder}}">
+      <text class="extra-label">提醒日期</text>
+      <picker mode="date" fields="month" value="2026-{{reminder.checkup_date || '01-15'}}" bindchange="onCheckDateChange">
+        <view class="time-field">{{reminder.checkup_date || '01-15'}}</view>
+      </picker>
+    </view>
+  </view>
+</view>

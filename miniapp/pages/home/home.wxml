@@ -1,0 +1,340 @@
+<view class="home-page">
+  <!-- Top identity bar -->
+  <view class="top-bar">
+    <view class="top-left">
+      <text class="top-greeting">{{greeting}}</text>
+      <text class="top-name">{{username}}</text>
+    </view>
+    <view class="top-avatar">
+      <image class="avatar-img" src="{{appBaseUrl}}{{avatar}}" mode="aspectFill" wx:if="{{avatar}}"></image>
+      <text class="avatar-letter" wx:else>{{initial}}</text>
+    </view>
+  </view>
+
+  <!-- Health Ring -->
+  <view class="ring-card" wx:if="{{latestHealth}}">
+    <view class="ring-header">
+      <text class="ring-label">今日健康</text>
+      <text class="ring-date">{{latestHealth.record_date}}</text>
+    </view>
+    <view class="ring-stage">
+      <canvas type="2d" id="healthRing" class="ring-canvas" wx:if="{{!showAIMenu}}"></canvas>
+      <view class="ring-center">
+        <text class="ring-score">{{healthScore}}</text>
+        <text class="ring-score-label">健康指数</text>
+      </view>
+    </view>
+    <view class="ring-metrics">
+      <view class="rm-item">
+        <view class="rm-dot rm-dot-a"></view>
+        <text class="rm-val">{{latestHealth.bmi || '--'}}</text>
+        <text class="rm-key">BMI</text>
+      </view>
+      <view class="rm-div"></view>
+      <view class="rm-item">
+        <view class="rm-dot rm-dot-b"></view>
+        <text class="rm-val">{{latestHealth.systolic_bp || '--'}}<text class="rm-unit">/{{latestHealth.diastolic_bp || '--'}}</text></text>
+        <text class="rm-key">血压</text>
+      </view>
+      <view class="rm-div"></view>
+      <view class="rm-item">
+        <view class="rm-dot rm-dot-c"></view>
+        <text class="rm-val">{{latestHealth.heart_rate || '--'}}</text>
+        <text class="rm-key">心率</text>
+      </view>
+      <view class="rm-div"></view>
+      <view class="rm-item">
+        <view class="rm-dot rm-dot-d"></view>
+        <text class="rm-val">{{latestHealth.blood_sugar || '--'}}</text>
+        <text class="rm-key">血糖</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Empty state when no health data -->
+  <view class="ring-card ring-empty" wx:if="{{!latestHealth}}">
+    <view class="ring-header">
+      <text class="ring-label">今日健康</text>
+    </view>
+    <view class="empty-stage">
+      <text class="empty-icon">◎</text>
+      <text class="empty-msg">暂无健康数据</text>
+      <text class="empty-hint">录入数据后可查看健康指数</text>
+    </view>
+  </view>
+
+  <!-- ══════════════════════════════════
+       今日食谱 — Today's Meal Plan
+       ══════════════════════════════════ -->
+  <view class="meal-card" wx:if="{{mealPlan}}">
+    <!-- Header -->
+    <view class="meal-header">
+      <view class="meal-hd-left">
+        <view class="meal-hd-ornament"></view>
+        <text class="meal-hd-title">CHEF DU JOUR</text>
+        <text class="meal-hd-sub">今日食谱</text>
+      </view>
+      <view class="meal-hd-right" wx:if="{{mealPlan.carb_day}}">
+        <view class="meal-carb-tag meal-carb--{{mealPlan.carb_day}}">
+          <text class="meal-carb-text">{{mealPlan.carb_day === 'high' ? '高碳日' : mealPlan.carb_day === 'low' ? '低碳日' : '中碳日'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Three meal columns -->
+    <view class="meal-columns">
+      <!-- Breakfast -->
+      <view class="meal-col">
+        <view class="meal-col-hd meal-col-hd--morning">
+          <text class="meal-col-time">早</text>
+          <text class="meal-col-label">BREAKFAST</text>
+        </view>
+        <view class="meal-col-foods">
+          <text class="meal-food-name" wx:for="{{mealPlan.plan_data.today_plan.breakfast.items}}" wx:key="name">{{item.name}}</text>
+          <text class="meal-food-empty" wx:if="{{mealPlan.plan_data.today_plan.breakfast.items.length === 0}}">—</text>
+        </view>
+        <text class="meal-col-cal">{{mealPlan.plan_data.today_plan.breakfast.calories}} kcal</text>
+      </view>
+
+      <view class="meal-col-div"></view>
+
+      <!-- Lunch -->
+      <view class="meal-col">
+        <view class="meal-col-hd meal-col-hd--noon">
+          <text class="meal-col-time">午</text>
+          <text class="meal-col-label">LUNCH</text>
+        </view>
+        <view class="meal-col-foods">
+          <text class="meal-food-name" wx:for="{{mealPlan.plan_data.today_plan.lunch.items}}" wx:key="name">{{item.name}}</text>
+          <text class="meal-food-empty" wx:if="{{mealPlan.plan_data.today_plan.lunch.items.length === 0}}">—</text>
+        </view>
+        <text class="meal-col-cal">{{mealPlan.plan_data.today_plan.lunch.calories}} kcal</text>
+      </view>
+
+      <view class="meal-col-div"></view>
+
+      <!-- Dinner -->
+      <view class="meal-col">
+        <view class="meal-col-hd meal-col-hd--night">
+          <text class="meal-col-time">晚</text>
+          <text class="meal-col-label">DINNER</text>
+        </view>
+        <view class="meal-col-foods">
+          <text class="meal-food-name" wx:for="{{mealPlan.plan_data.today_plan.dinner.items}}" wx:key="name">{{item.name}}</text>
+          <text class="meal-food-empty" wx:if="{{mealPlan.plan_data.today_plan.dinner.items.length === 0}}">—</text>
+        </view>
+        <text class="meal-col-cal">{{mealPlan.plan_data.today_plan.dinner.calories}} kcal</text>
+      </view>
+    </view>
+
+    <!-- Bottom total -->
+    <view class="meal-footer">
+      <view class="meal-footer-rule"></view>
+      <view class="meal-footer-row">
+        <text class="meal-footer-label">全日摄入</text>
+        <text class="meal-footer-val">{{mealPlan.plan_data.today_plan.total_calories}} kcal</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- ══════════════════════════════════
+       AI管家 — dark card with robot mascot
+       ══════════════════════════════════ -->
+  <view class="ai-butler" bindtap="toggleAIMenu">
+    <view class="ab-glow"></view>
+    <!-- Scan line -->
+    <view class="ab-scan"></view>
+    <view class="ab-inner">
+      <!-- Robot mascot -->
+      <view class="ab-robot">
+        <view class="abr-aura"></view>
+        <view class="abr-head">
+          <view class="abr-antenna">
+            <view class="abr-ant-dot"></view>
+          </view>
+          <view class="abr-ear abr-ear-l"></view>
+          <view class="abr-ear abr-ear-r"></view>
+          <view class="abr-face">
+            <view class="abr-eye abr-eye-l">
+              <view class="abr-pupil"></view>
+            </view>
+            <view class="abr-eye abr-eye-r">
+              <view class="abr-pupil"></view>
+            </view>
+            <view class="abr-mouth"></view>
+          </view>
+        </view>
+      </view>
+      <!-- Text block -->
+      <view class="ab-text">
+        <text class="abt-title">AI 管家</text>
+        <view class="abt-rule"></view>
+        <text class="abt-sub">四大AI助手 · 触手可及</text>
+      </view>
+      <!-- Three dots indicator -->
+      <view class="ab-dots">
+        <view class="abd"></view>
+        <view class="abd"></view>
+        <view class="abd"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- ══════════════════════════════════
+       AI管家圆形菜单 overlay
+       ══════════════════════════════════ -->
+  <view class="aim-overlay" wx:if="{{showAIMenu}}" bindtap="closeAIMenu" catchtouchmove="noop">
+    <!-- Backdrop particles -->
+    <view class="aim-particle aim-p0"></view>
+    <view class="aim-particle aim-p1"></view>
+    <view class="aim-particle aim-p2"></view>
+    <view class="aim-particle aim-p3"></view>
+    <view class="aim-particle aim-p4"></view>
+    <view class="aim-particle aim-p5"></view>
+
+    <view class="aim-stage" catchtap="noop">
+      <!-- Orbit ring -->
+      <view class="aim-ring"></view>
+      <view class="aim-ring aim-ring-inner"></view>
+
+      <!-- Orbiting dots on ring -->
+      <view class="aim-orb-dot aim-od0"></view>
+      <view class="aim-orb-dot aim-od1"></view>
+      <view class="aim-orb-dot aim-od2"></view>
+      <view class="aim-orb-dot aim-od3"></view>
+      <view class="aim-orb-dot aim-od4"></view>
+      <view class="aim-orb-dot aim-od5"></view>
+      <view class="aim-orb-dot aim-od6"></view>
+      <view class="aim-orb-dot aim-od7"></view>
+
+      <!-- Center — Robot core -->
+      <view class="aim-core">
+        <view class="aim-core-glow"></view>
+        <view class="aim-core-head">
+          <view class="aim-core-ant">
+            <view class="aim-core-ant-dot"></view>
+          </view>
+          <view class="aim-core-ear aim-core-ear-l"></view>
+          <view class="aim-core-ear aim-core-ear-r"></view>
+          <view class="aim-core-face">
+            <view class="aim-core-eye aim-core-eye-l">
+              <view class="aim-core-pupil"></view>
+            </view>
+            <view class="aim-core-eye aim-core-eye-r">
+              <view class="aim-core-pupil"></view>
+            </view>
+            <view class="aim-core-mouth"></view>
+          </view>
+        </view>
+      </view>
+
+      <!-- Node 0 — Top: AI健康评估 -->
+      <view class="aim-node aim-node-0" catchtap="goAIAssess">
+        <view class="aim-node-icon-wrap aim-niw-0">
+          <text class="aim-node-icon">◇</text>
+        </view>
+        <text class="aim-node-name">AI健康评估</text>
+        <text class="aim-node-desc">智能分析 · 风险预测</text>
+      </view>
+
+      <!-- Node 1 — Right: AI用药助手 -->
+      <view class="aim-node aim-node-1" catchtap="goMedication">
+        <view class="aim-node-icon-wrap aim-niw-1">
+          <text class="aim-node-icon">⚕</text>
+        </view>
+        <text class="aim-node-name">AI用药助手</text>
+        <text class="aim-node-desc">药品查询 · 安全用药</text>
+      </view>
+
+      <!-- Node 2 — Bottom: AI饮食规划师 -->
+      <view class="aim-node aim-node-2" catchtap="goDiet">
+        <view class="aim-node-icon-wrap aim-niw-2">
+          <text class="aim-node-icon">♨</text>
+        </view>
+        <text class="aim-node-name">AI饮食规划师</text>
+        <text class="aim-node-desc">营养定制 · 一周菜单</text>
+      </view>
+
+      <!-- Node 3 — Left: AI食物识别 -->
+      <view class="aim-node aim-node-3" catchtap="goFoodScan">
+        <view class="aim-node-icon-wrap aim-niw-3">
+          <text class="aim-node-icon">◎</text>
+        </view>
+        <text class="aim-node-name">AI食物识别</text>
+        <text class="aim-node-desc">拍照分析 · 热量计算</text>
+      </view>
+    </view>
+
+    <!-- Close button -->
+    <view class="aim-close" catchtap="closeAIMenu">
+      <view class="aim-close-ring">
+        <text class="aim-close-x">✕</text>
+      </view>
+      <text class="aim-close-label">关闭</text>
+    </view>
+  </view>
+
+  <!-- Orbiting quick actions -->
+  <view class="orbit-section">
+    <text class="orbit-title">快捷功能</text>
+    <view class="orbit-stage">
+      <!-- Radial glow behind center -->
+      <view class="orbit-glow"></view>
+      <!-- Subtle orbit ring -->
+      <view class="orbit-track"></view>
+      <!-- Orbital decoration dots -->
+      <view class="orbit-dot od-0"></view>
+      <view class="orbit-dot od-1"></view>
+      <view class="orbit-dot od-2"></view>
+      <view class="orbit-dot od-3"></view>
+      <view class="orbit-dot od-4"></view>
+      <view class="orbit-dot od-5"></view>
+      <view class="orbit-dot od-6"></view>
+      <view class="orbit-dot od-7"></view>
+      <!-- Center — 录入数据 -->
+      <view class="orbit-core" bindtap="goHealthForm">
+        <view class="core-ring">
+          <view class="core-ring-inner">
+            <text class="core-icon">+</text>
+          </view>
+        </view>
+        <text class="core-label">录入数据</text>
+      </view>
+      <!-- Satellite 0 (top) — 个人中心 -->
+      <view class="orbit-sat sat-0" bindtap="goProfile">
+        <view class="sat-ring">
+          <text class="sat-icon">○</text>
+        </view>
+        <text class="sat-label">个人中心</text>
+      </view>
+      <!-- Satellite 1 (top-right) — 健康报告 -->
+      <view class="orbit-sat sat-1" bindtap="goReport">
+        <view class="sat-ring">
+          <text class="sat-icon">□</text>
+        </view>
+        <text class="sat-label">健康报告</text>
+      </view>
+      <!-- Satellite 2 (bottom-right) — 趋势图表 -->
+      <view class="orbit-sat sat-2" bindtap="goTrends">
+        <view class="sat-ring">
+          <text class="sat-icon">⌃</text>
+        </view>
+        <text class="sat-label">趋势图表</text>
+      </view>
+      <!-- Satellite 3 (bottom-left) — 历史记录 -->
+      <view class="orbit-sat sat-3" bindtap="goHistory">
+        <view class="sat-ring">
+          <text class="sat-icon">☰</text>
+        </view>
+        <text class="sat-label">历史记录</text>
+      </view>
+      <!-- Satellite 4 (top-left) — 健康提醒 -->
+      <view class="orbit-sat sat-4" bindtap="goReminder">
+        <view class="sat-ring">
+          <text class="sat-icon">◷</text>
+        </view>
+        <text class="sat-label">健康提醒</text>
+      </view>
+    </view>
+  </view>
+</view>

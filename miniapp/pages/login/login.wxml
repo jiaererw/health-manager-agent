@@ -1,0 +1,156 @@
+<view class="root">
+  <view class="login-page">
+    <!-- Brand header -->
+    <view class="login-header">
+      <text class="header-brand">HEALTH<text class="header-dot">.</text></text>
+      <text class="header-subtitle">登录您的健康账户</text>
+    </view>
+
+    <!-- Mode tabs -->
+    <view class="mode-tabs">
+      <view class="mode-tab {{mode === 'password' ? 'mode-tab--active' : ''}}" bindtap="switchMode" data-mode="password">
+        <text class="mode-tab-text">密码登录</text>
+      </view>
+      <view class="mode-tab {{mode === 'sms' ? 'mode-tab--active' : ''}}" bindtap="switchMode" data-mode="sms">
+        <text class="mode-tab-text">验证码登录</text>
+      </view>
+    </view>
+
+    <!-- Password login form -->
+    <view class="login-form" wx:if="{{mode === 'password'}}">
+      <view class="input-group">
+        <text class="input-label">用户名 / 手机号</text>
+        <input class="input-field" placeholder="请输入用户名或手机号" value="{{account}}" bindinput="onAccountInput"/>
+      </view>
+      <view class="input-group">
+        <text class="input-label">密码</text>
+        <input class="input-field" type="password" placeholder="请输入密码" value="{{password}}" bindinput="onPwdInput"/>
+      </view>
+      <button class="login-btn" bindtap="handleLogin" loading="{{loading}}" disabled="{{loading}}">
+        {{loading ? '登录中...' : '登  录'}}
+      </button>
+    </view>
+
+    <!-- SMS login form -->
+    <view class="login-form" wx:if="{{mode === 'sms'}}">
+      <view class="input-group">
+        <text class="input-label">手机号</text>
+        <input class="input-field" type="number" placeholder="请输入手机号" value="{{phone}}" bindinput="onPhoneInput" maxlength="11"/>
+      </view>
+      <view class="input-group">
+        <text class="input-label">验证码</text>
+        <view class="sms-row">
+          <input class="sms-input" type="number" placeholder="请输入验证码" value="{{code}}" bindinput="onCodeInput" maxlength="6"/>
+          <button class="sms-btn {{countdown > 0 ? 'sms-btn--counting' : ''}}" bindtap="sendSmsCode" disabled="{{countdown > 0 || codeSending}}">
+            {{countdown > 0 ? countdown + 's后重发' : (codeSending ? '发送中...' : '获取验证码')}}
+          </button>
+        </view>
+      </view>
+      <button class="login-btn" bindtap="handleSmsLogin" loading="{{loading}}" disabled="{{loading}}">
+        {{loading ? '登录中...' : '登  录'}}
+      </button>
+    </view>
+
+    <!-- Third-party login section -->
+    <view class="third-party">
+      <view class="third-divider">
+        <view class="third-divider-line"></view>
+        <text class="third-divider-text">其他登录方式</text>
+        <view class="third-divider-line"></view>
+      </view>
+      <view class="third-icons">
+        <!-- WeChat login -->
+        <view class="third-icon-wrap" bindtap="handleWechatLogin">
+          <view class="third-icon third-icon--wechat">
+            <text class="third-icon-glyph">W</text>
+          </view>
+          <text class="third-icon-label">微信</text>
+        </view>
+        <!-- Phone one-click login -->
+        <view class="third-icon-wrap">
+          <view class="third-icon third-icon--phone">
+            <text class="third-icon-glyph">P</text>
+          </view>
+          <text class="third-icon-label">手机</text>
+          <button class="third-icon-btn-overlay" open-type="getPhoneNumber" bindgetphonenumber="handleGetPhoneNumber"></button>
+        </view>
+      </view>
+    </view>
+
+    <!-- Footer -->
+    <view class="login-footer">
+      <text class="register-link" bindtap="goRegister">创建新账户 →</text>
+    </view>
+  </view>
+
+  <!-- ═══════════════════════════
+       Privacy agreement overlay
+       ═══════════════════════════ -->
+  <view class="agree-overlay" wx:if="{{showAgreement}}" catchtouchmove="noop">
+    <view class="agree-panel">
+      <view class="agree-hd">
+        <text class="agree-hd-label">PRIVACY & TERMS</text>
+        <text class="agree-hd-title">用户隐私信息协议</text>
+        <view class="agree-hd-rule"></view>
+      </view>
+
+      <scroll-view class="agree-body" scroll-y>
+        <view class="agree-section">
+          <text class="agree-sec-title">《用户隐私信息协议》</text>
+          <text class="agree-p">在您使用本小程序服务前，请仔细阅读本协议。本协议阐明了我们如何收集、使用和保护您的个人信息。</text>
+          <text class="agree-p">我们深知个人信息对您的重要性，将以高度的勤勉、审慎义务对待您的个人信息，并采取相应的安全保护措施。</text>
+        </view>
+        <view class="agree-section">
+          <text class="agree-sec-title">信息收集与使用</text>
+          <text class="agree-p">1. 当您使用手机号登录时，我们需要收集您的手机号码用于账户标识与身份验证。</text>
+          <text class="agree-p">2. 当您使用微信登录时，我们将获取您的微信昵称、头像及OpenID用于创建和关联账户。</text>
+          <text class="agree-p">3. 您的个人信息将采用加密传输和存储，我们不会在未授权情况下向第三方披露。</text>
+          <text class="agree-p">4. 您可以随时在个人中心查看、修改您的个人信息，或注销账户。</text>
+        </view>
+        <view class="agree-section">
+          <text class="agree-sec-title">用户权利</text>
+          <text class="agree-p">1. 您有权查询、更正、删除您的个人信息。</text>
+          <text class="agree-p">2. 您有权撤回对个人信息收集和使用的同意。</text>
+          <text class="agree-p">3. 您有权注销您的账户，注销后所有数据将被删除。</text>
+        </view>
+        <view class="agree-section">
+          <text class="agree-sec-title">免责声明</text>
+          <text class="agree-p">本小程序提供的健康服务仅供参考，不构成医疗诊断或治疗建议。</text>
+          <text class="agree-p">我们会尽力保障服务的安全性和稳定性，但因不可抗力导致的服务中断，我们不承担责任。</text>
+        </view>
+        <view class="agree-spacer"></view>
+      </scroll-view>
+
+      <view class="agree-footer">
+        <view class="agree-check-row" bindtap="toggleAgree">
+          <view class="agree-checkbox {{agreed ? 'agree-checkbox--checked' : ''}}">
+            <text class="agree-check-mark" wx:if="{{agreed}}">✓</text>
+          </view>
+          <text class="agree-check-label">我已仔细阅读后同意</text>
+        </view>
+        <button class="agree-btn-go" bindtap="acceptAgreement">确 认</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- ═══════════════════════════
+       WeChat confirm overlay
+       ═══════════════════════════ -->
+  <view class="wx-confirm-overlay" wx:if="{{showWxConfirm}}" catchtouchmove="noop">
+    <view class="wx-confirm-panel">
+      <view class="wx-confirm-icon">
+        <text class="wx-confirm-glyph">W</text>
+      </view>
+      <text class="wx-confirm-title">微信登录</text>
+      <text class="wx-confirm-desc">是否选择当前登录的微信进行登录？</text>
+      <view class="wx-confirm-info" wx:if="{{wxUserInfo}}">
+        <image class="wx-confirm-avatar" src="{{wxUserInfo.avatarUrl}}" mode="aspectFill" wx:if="{{wxUserInfo.avatarUrl}}"></image>
+        <text class="wx-confirm-name">{{wxUserInfo.nickName || '微信用户'}}</text>
+      </view>
+      <view class="wx-confirm-btns">
+        <button class="wx-confirm-btn wx-confirm-btn--cancel" bindtap="cancelWechatLogin">取 消</button>
+        <button class="wx-confirm-btn wx-confirm-btn--confirm" bindtap="confirmWechatLogin">确认登录</button>
+      </view>
+    </view>
+  </view>
+</view>
